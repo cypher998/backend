@@ -14,8 +14,8 @@ const ContentSchema = new mongoose.Schema({
   title: { type: String, required: true },
   type: { type: String, enum: contentType },
   tags:[ { type: Types.ObjectId,  ref: 'Tag' }],
-  userId: { type: Types.ObjectId, ref: 'User', required: true }
-
+  userId: { type: Types.ObjectId, ref: 'User', required: true },
+  text: { type: String}
 })
 export const contentModel = mongoose.model('Content', ContentSchema)
 

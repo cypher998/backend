@@ -54,7 +54,7 @@ app.post("/api/v1/signin", async (req, res): Promise<any> => {
     }
 
     const token = jwt.sign({ id: existinguser._id }, process.env.JWT_SECRET as string);
-
+    console.log("Generated JWT Token:", token);
     res.status(200).json({ token });
   } catch (error) {
     console.error("Signin error:", error);
@@ -64,13 +64,14 @@ app.post("/api/v1/signin", async (req, res): Promise<any> => {
 app.post("/api/v1/content", auth, async (req, res): Promise<void> => {
   // res.json({message:"hello"})
   const userId = req.userId;
-  const { link, title, type } = req.body;
+  const { link, title, type,text } = req.body;
   try {
     const content = await contentModel.create({
       link: link,
       title: title,
       type: type,
       userId: userId,
+      text: text
     }); 
     res.status(200).json({
       message: content,
@@ -90,10 +91,17 @@ app.get("/api/v1/contents", auth, async (req, res) => {
 });
 
 app.delete("/api/v1/contents", auth, async (req, res) => {
-  const contentId = req.body;
+  const {contentId} = req.body;
+  console.log("body:", req.body);
+  console.log("contentId:", req.body.contentId);
+  console.log("userId from token:", req.userId);
+  if(!contentId){
+    res.status(400).json({message:"contentId is required"})
+    return
+  }
   await contentModel.deleteOne({
     _id: contentId,
-    userId: req.userId,
+     userId: req.userId,
   });
   res.json({ message: "deleted" });
 });

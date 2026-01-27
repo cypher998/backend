@@ -15,7 +15,7 @@ export function auth(req: Request, res: Response, next: NextFunction){
     try {
         const authHeader = req.headers['authorization'];
         const token = authHeader && authHeader.split(' ')[1];
-   //     console.log("Authorization Header:", req.headers['authorization']);
+    //   console.log("Authorization Header:", req.headers['authorization']);
 
 
         if (!token) {
